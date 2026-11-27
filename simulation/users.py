@@ -17,4 +17,4 @@ def generate_interests():
     weak_interests = shuffled_topics[8:]
 
     for topic in strong_interests:
-        topic[np.random.uniform(0.8, 1.0)] 
+        topic = np.random.uniform(0.8, 1.0)
