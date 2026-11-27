@@ -9,7 +9,6 @@ class User:
         self.interests = interests        
 
 
-
 def generate_interests():
 
     interests = {}
