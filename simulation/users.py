@@ -14,3 +14,4 @@ def generate_interests(num_interests):
     shuffled_topics = np.random.permutation(topics)
     strong_interests = shuffled_topics[:3]
     moderate_interests = shuffled_topics[3:8]
+    weak_interests = shuffled_topics[8:]
