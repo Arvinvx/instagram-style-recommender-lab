@@ -25,4 +25,4 @@ def generate_interests():
         interests[topic] = np.random.uniform(0.4, 0.7)
     for topic in weak_interests:
         interests[topic] = np.random.uniform(0.0, 0.3)  
-        
+    
