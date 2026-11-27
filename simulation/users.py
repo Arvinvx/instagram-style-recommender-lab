@@ -12,3 +12,4 @@ class User:
 def generate_interests(num_interests):
     
     shuffled_topics = np.random.permutation(topics)
+    strong_topics = shuffled_topics[:num_interests]
