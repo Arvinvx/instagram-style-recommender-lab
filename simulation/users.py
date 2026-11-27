@@ -10,4 +10,4 @@ class User:
 
 
 def generate_interests(num_interests):
-    return np.random.choice(topics, size=num_interests, replace=False).tolist()
+    return np.random.choice(topics, size=num_interests, replace=False)
