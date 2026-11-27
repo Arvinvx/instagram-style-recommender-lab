@@ -1,4 +1,4 @@
 class User:
-    def __init__(self , uniqe_id):
-        self.uniqe_id = uniqe_id
+    def __init__(self , unique_id):
+        self.unique_id = unique_id
         
