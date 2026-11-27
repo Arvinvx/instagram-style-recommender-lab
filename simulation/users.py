@@ -9,7 +9,7 @@ class User:
         self.interests = interests        
 
 
-def generate_interests(num_interests):
+def generate_interests():
     
     shuffled_topics = np.random.permutation(topics)
     strong_interests = shuffled_topics[:3]
@@ -17,3 +17,4 @@ def generate_interests(num_interests):
     weak_interests = shuffled_topics[8:]
 
     for topic in strong_interests:
+        np.random.uniform(0.8, 1.0)
