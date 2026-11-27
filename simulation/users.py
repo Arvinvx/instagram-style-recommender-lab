@@ -12,4 +12,3 @@ class User:
 def generate_interests(num_interests):
 
     shuffled_topics = np.random.permutation(topics)
-    return np.random.choice(topics, size=num_interests, replace=False)
