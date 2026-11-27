@@ -8,6 +8,8 @@ class User:
         self.unique_id = unique_id
         self.interests = interests        
 
+interests = {}
+
 
 def generate_interests():
     
@@ -17,4 +19,4 @@ def generate_interests():
     weak_interests = shuffled_topics[8:]
 
     for topic in strong_interests:
-        topic = np.random.uniform(0.8, 1.0)
+        interests[topic] = np.random.uniform(0.8, 1.0)
