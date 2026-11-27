@@ -15,3 +15,5 @@ def generate_interests(num_interests):
     strong_interests = shuffled_topics[:3]
     moderate_interests = shuffled_topics[3:8]
     weak_interests = shuffled_topics[8:]
+
+    for topic in strong_interests:
