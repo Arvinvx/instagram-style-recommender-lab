@@ -9,7 +9,7 @@ class User:
         self.interests = interests        
 
 
-def generate_interests(num_interests,topics):
+def generate_interests(num_interests):
 
     shuffled_topics = np.random.permutation(topics)
     return np.random.choice(topics, size=num_interests, replace=False)
