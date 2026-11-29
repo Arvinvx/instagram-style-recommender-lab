@@ -1,6 +1,6 @@
 import math
-
-def calculate_relevance(user,post):
+ 
+def calculate_relevance(user,post): # How closely the video's topics match the user's interests.
 
     interestinpost = user.interests[post.topic]  # Gets the user's interest in the main topic
     postweight = post.secondary_topics # Gets the dictionary containing secondary topics and their weights.
@@ -18,7 +18,7 @@ def calculate_watch_time(user, post, relevance):
     R = relevance * 0.5
     Q = post.quality_score * 0.25
     P = user.patience * 0.15
-    C = user.curiosity * 0.1 * (1 - relevance)  # Curiosity is more influential when the relevance is low, encouraging exploration of less familiar content.
+    C = user.curiosity * 0.1 * (1 - relevance)  
 
     F = R + Q + P + C # percent of the video the user will watch like %50 of the video or %100 of the video or ....
     watch_time = post.duration * F # actual watch time in seconds based on the percentage of the video the user will watch.
