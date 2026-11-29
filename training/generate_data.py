@@ -20,3 +20,4 @@ for user in users: # Outer loop: Goes through each of the 1,000 users.
         }
         records.append(record)
 df = pd.DataFrame(records)
+df.to_csv("data/interactions.csv", index=False)
