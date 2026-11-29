@@ -38,4 +38,5 @@ def load_users():
     return users
 
 def load_posts():
-    pass
+     with open(file_path_users, "r") as file:
+            data = json.load(file) # converts JSON into Python dictionaries.
