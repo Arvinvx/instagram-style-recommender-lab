@@ -10,4 +10,4 @@ posts = load_posts()
 for user in users:
     selected_posts = np.random.choice(posts, size=200, replace=False)
     for post in selected_posts:
-    interaction = simulate_interaction(user, post)
+        interaction = simulate_interaction(user, post)
