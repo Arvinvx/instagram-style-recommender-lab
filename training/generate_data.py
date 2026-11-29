@@ -6,7 +6,7 @@ from simulation.behavior import simulate_interaction
 
 users = load_users()
 posts = load_posts()
-
+records = []
 for user in users: # Outer loop: Goes through each of the 1,000 users.
     selected_posts = np.random.choice(posts, size=200, replace=False)
 
@@ -16,5 +16,6 @@ for user in users: # Outer loop: Goes through each of the 1,000 users.
         record = {
         "user_id": user.unique_id,
         "post_id": post.unique_id,
-        **interaction
+        **interaction # adds interaction stuff
         }
+        records.append(record)
