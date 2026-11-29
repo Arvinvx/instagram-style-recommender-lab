@@ -15,8 +15,7 @@ def save_users():
         json.dump(data, file, indent=4)
 
 def save_posts():
-    with open(file_path, "w") as file:
-        json.dump(data, file, indent=4)
+    pass
 
 def load_users():
     pass
