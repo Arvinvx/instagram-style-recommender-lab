@@ -29,6 +29,7 @@ def generate_interests():
 
 
 list = []
+
 for i in range(1000):
     user = User(i, generate_interests())
     list.append(user)
