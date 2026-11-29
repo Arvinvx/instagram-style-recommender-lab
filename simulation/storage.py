@@ -31,7 +31,7 @@ def load_users():
         data = json.load(file)
         users = []
         for user_data in data:
-            history = item.pop("history", [])
+            history = user_data.pop("history", [])
 
     
 
