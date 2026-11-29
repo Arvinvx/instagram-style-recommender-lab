@@ -45,23 +45,26 @@ def simulate_interaction(user, post):
     P = 0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction
     P_share = 0.15 * (0.4 * relevance + 0.4 * post.quality_score + 0.2 * watch_fraction)
     P_replay = 0.1 * (0.3 * relevance + 0.2 * post.quality_score + 0.5 * watch_fraction)
+    P_replay = 0.1 * (0.3 * relevance + 0.2 * post.quality_score + 0.5 * watch_fraction)
 
 
-    if P < random:
-        like = False
-    else :
-        like = True
+replay = np.random.random() < P_replay
 
-    if watch_fraction < 0.1:
-        skip = True
-    else:
-        skip = False
+# Comment
+P_comment = 0.05 * (0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction)
+comment = np.random.random() < P_comment
 
-    if P_share > np.random.random():
-        share = True
-    else:
-        share = False
-    
+# Save
+P_save = 0.1 * (0.5 * relevance + 0.4 * post.quality_score + 0.1 * watch_fraction)
+save = np.random.random() < P_save
+
+# See less
+P_see_less = 0.1 * (0.7 * (1 - relevance) + 0.3 * (1 - watch_fraction))
+see_less = np.random.random() < P_see_less
+
+# Follow
+P_follow = 0.03 * (0.5 * relevance + 0.3 * post.quality_score + 0.2 * watch_fraction)
+follow = np.random.random() < P_follow
 
 
 # Post weight represents how strongly a topic is present in the video
