@@ -1,0 +1,26 @@
+import math
+
+
+def calculate_relevance(user,post):
+
+    interestinpost = user.interests[post.topic]  # Gets the user's interest in the main topic
+    postweight = post.secondary_topics # Gets the dictionary containing secondary topics and their weights.
+
+    for topic, weight in postweight.items(): # Extracts each topic and its weight from the dictionary.
+        interestinpost += user.interests[topic] * weight # user.interests[topic] It simply retrieves how much the user likes the current secondary topic. and weight comes from the post's dictionary
+
+    Denominator = 1 + sum(postweight.values()) 
+
+    relevance = interestinpost / Denominator 
+    return relevance
+
+
+def calculate_watch_time(user, post, relevance):
+    watch_time = 
+
+def simulate_interaction(user, post):
+    pass
+
+
+
+# Post weight represents how strongly a topic is present in the video
