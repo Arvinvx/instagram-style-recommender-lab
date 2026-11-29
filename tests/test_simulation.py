@@ -21,3 +21,7 @@ for i in range(1000):
 
 
     print("All 1000 interaction tests passed!")
+
+
+high_relevance = []
+low_relevance = []
