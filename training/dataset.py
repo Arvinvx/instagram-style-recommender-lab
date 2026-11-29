@@ -29,3 +29,4 @@ df["engagement_score"] = (
 class InteractionDataset(Dataset):
     def __init__(self, df):
         self.df = df
+        self.features = torch.tensor(df[['feature_1', 'feature_2']].to_numpy(), dtype=torch.float32)
