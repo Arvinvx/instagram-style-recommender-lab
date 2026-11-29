@@ -8,4 +8,4 @@ df = pd.read_csv("data/interactions.csv")
 posts = load_posts()
 
 
-post.duration = posts[df['post_id']].duration
+watch_fractions = df['watch_time'] / posts.duration[df['post_id']].values
