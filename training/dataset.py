@@ -44,10 +44,11 @@ class InteractionDataset(Dataset):
         }
 
 
-dataset = InteractionDataset(df)
+if __name__ == "__main__":
+    dataset = InteractionDataset(df)
 
-print(len(dataset))
-print(dataset[0])
+    print(len(dataset))
+    print(dataset[0])
 
 
 
