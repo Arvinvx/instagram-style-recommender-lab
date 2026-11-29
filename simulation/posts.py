@@ -23,7 +23,7 @@ related_topics = {
     "education": ["science", "books", "technology"],
     "self_improvement": ["fitness", "education", "finance"],
     "finance": ["rich_lifestyle", "politics", "self_improvement"]
-} # ai wrote this not me obviously
+} # Ai wrote this not me obviously
 
 
 
@@ -43,7 +43,7 @@ def generate_topic():
 def generate_secondary_topics(topic):
     related = related_topics.get(topic)
     if related:
-        secondary =  np.random.choice(related, size=2, replace=False)
+        secondary = np.random.choice(related, size=2, replace=False)
         for sec_topic in secondary:
             if sec_topic == topic:
                 secondary = np.random.choice(related, size=2, replace=False)
