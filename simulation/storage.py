@@ -44,3 +44,4 @@ def load_posts():
             for post_data in data:
                 post = Post(**post_data)
                 posts.append(post)
+    return posts
