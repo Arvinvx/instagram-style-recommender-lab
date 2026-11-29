@@ -36,14 +36,15 @@ def simulate_interaction(user, post):
     relevance = calculate_relevance(user, post)
     watch_time = calculate_watch_time(user, post, relevance)
     watch_fraction = watch_time / post.duration # the percentage of the video the user watched
+    random = np.random.random()
 
     like = False
     skip = False
 
-
     
     P = 0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction
-    random = np.random.random()
+    P_share = 0.15 * (0.4 * relevance + 0.4 * post.quality_score + 0.2 * watch_fraction)
+
 
     if P < random:
         like = False
@@ -55,8 +56,10 @@ def simulate_interaction(user, post):
     else:
         skip = False
 
-    P_share = 0.15 * (0.4 * relevance + 0.4 * post.quality_score + 0.2 * watch_fraction)
-        
+    if P_share > np.random.random():
+        share = True
+    else:
+        share = False
     
 
 
