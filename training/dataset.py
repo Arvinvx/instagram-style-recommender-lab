@@ -24,3 +24,8 @@ df["engagement_score"] = (
     - 0.15 * df["skip"]
     - 0.40 * df["see_less"]
 )
+
+
+class InteractionDataset(Dataset):
+    def __init__(self, df):
+        self.df = df
