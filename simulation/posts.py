@@ -50,5 +50,5 @@ def generate_secondary_topics(topic):
         return secondary
 
     else:
-        return dict()
+        return {}
     
