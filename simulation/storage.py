@@ -47,4 +47,5 @@ def load_posts():
             posts.append(post)
     return posts
 
-# this folder is because we want to store the data in a separate folder called "data" which is located in the parent directory of the current file. The data folder will contain two JSON files: "users.json" and "posts.json". These files will be used to store the user and post data respectively.
+# This folder is because we want to store the data in a separate folder called "data" which is located in the parent directory of the current file.
+# The reason 
