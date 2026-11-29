@@ -28,11 +28,11 @@ def save_posts(posts):
 
 def load_users():
     with open(file_path_users, "r") as file:
-        data = json.load(file)
+        data = json.load(file) # converts JSON into Python dictionaries.
         users = []
         for user_data in data:
             history = user_data.pop("history", [])
-        user = User(**user_data)
+        user = User(**user_data) # convert dictionary to User object
 
     
 
