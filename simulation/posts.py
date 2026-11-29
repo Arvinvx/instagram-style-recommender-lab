@@ -1,5 +1,5 @@
 import numpy as np
-from users.py import topics
+from users import topics
 
 class Post:
     def __init__(self, unique_id , topic , secondary_topics , quality_score , duration , creator_id , published_time):
