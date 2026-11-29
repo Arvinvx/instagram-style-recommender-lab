@@ -14,9 +14,7 @@ class User:
 def generate_interests():
 
     interests = {}
-    
-    curiosity = np.random.uniform(0.0, 1.0)
-    Patience = np.random.uniform(0.0, 1.0)
+
 
     shuffled_topics = np.random.permutation(topics)
     strong_interests = shuffled_topics[:3]
@@ -36,5 +34,8 @@ def generate_interests():
 list = []
 
 for i in range(1000):
-    user = User(i, generate_interests())
+    curiosity = np.random.uniform(0.0, 1.0)
+    Patience = np.random.uniform(0.0, 1.0)
+
+    user = User(i, generate_interests(), curiosity, Patience)
     list.append(user)
