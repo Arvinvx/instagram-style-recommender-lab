@@ -37,15 +37,20 @@ def simulate_interaction(user, post):
     watch_time = calculate_watch_time(user, post, relevance)
     watch_fraction = watch_time / post.duration # the percentage of the video the user watched
 
+    like = False
+    skip = False
+
+
     
     P = 0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction
     random = np.random.random()
-    like = False
-    
+
     if P < random:
         like = False
     else :
         like = True
+
+    if 
         
     
 
