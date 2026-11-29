@@ -8,7 +8,7 @@ class User:
         self.unique_id = unique_id
         self.interests = interests        
         self.curiosity = curiosity
-        self.Patience = patience
+        self.patience = patience
 
 
 def generate_interests():
