@@ -1,7 +1,6 @@
 import json
 from pathlib import Path
 
-from cloup import file_path
 
 from simulation.users import User
 from simulation.posts import Post
