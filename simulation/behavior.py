@@ -47,7 +47,7 @@ def simulate_interaction(user, post):
     P_follow = 0.03 * (0.5 * relevance + 0.3 * post.quality_score + 0.2 * watch_fraction)
 
 
-    like = np.random.random() < P
+    like = np.random.random() < P_like
     skip = watch_fraction < 0.1
     share = np.random.random() < P_share
     replay = np.random.random() < P_replay
