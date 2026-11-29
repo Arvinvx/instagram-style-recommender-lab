@@ -32,6 +32,7 @@ def load_users():
         users = []
         for user_data in data:
             history = user_data.pop("history", [])
+        user = User(**user_data)
 
     
 
