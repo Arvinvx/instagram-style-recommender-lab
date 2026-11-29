@@ -27,7 +27,7 @@ df["engagement_score"] = (
 
 
 class InteractionDataset(Dataset):
-    def __init__(self, df):
+    def __init__(self, data):
         self.df = df
         self.user_ids = torch.tensor(df["user_id"].to_numpy(), dtype=torch.long)
         self.post_ids = torch.tensor(df["post_id"].to_numpy(), dtype=torch.long)
