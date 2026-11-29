@@ -1,3 +1,4 @@
+import numpy as np
 from users.py import topics
 
 class Post:
