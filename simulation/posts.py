@@ -53,4 +53,6 @@ def generate_secondary_topics(topic):
 
     else:
         return {}
-    
+
+quality_score = np.random.uniform(0.0, 1.0)
+duration = np.random.uniform(5, 60) # Duration in seconds
