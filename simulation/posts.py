@@ -1,5 +1,5 @@
 class Posts:
-    def __init__(self, unique_id, content, interest):
+    def __init__(self, unique_id , topic , secondary_topics , score , duration , ID):
         self.unique_id = unique_id
-        self.content = content
-        self.interest = interest
+        self.topic = topic
+        self.secondary_topics = secondary_topics
