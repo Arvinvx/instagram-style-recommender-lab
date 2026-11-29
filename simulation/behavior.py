@@ -66,7 +66,7 @@ def simulate_interaction(user, post):
     "comment": comment,
     "save": save,
     "see_less": see_less,
-    "follow": follow
+        "follow": follow
     }
 
 
