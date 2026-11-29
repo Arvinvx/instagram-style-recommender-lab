@@ -1,3 +1,12 @@
+import json
+from pathlib import Path
+
+from simulation.users import User
+from simulation.posts import Post
+
+DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+DATA_DIR.mkdir(exist_ok=True)
+
 def save_users():
     pass
 
