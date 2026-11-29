@@ -33,8 +33,11 @@ def calculate_watch_time(user, post, relevance):
     return watch_time
 
 def simulate_interaction(user, post):
-    pass
+    relevance = calculate_relevance(user, post)
+    watch_time = calculate_watch_time(user, post, relevance)
 
+
+    
 
 
 # Post weight represents how strongly a topic is present in the video
