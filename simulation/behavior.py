@@ -40,7 +40,11 @@ def simulate_interaction(user, post):
     
     P = 0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction
     random = np.random.random()
+    
     if P < random:
+        return
+    else :
+        return
         
     
 
