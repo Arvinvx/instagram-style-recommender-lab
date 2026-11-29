@@ -46,7 +46,9 @@ def generate_secondary_topics(topic):
         secondary = np.random.choice(related, size=2, replace=False)
         for sec_topic in secondary:
             secondary[sec_topic] = np.random.uniform(0, 1)
-    else:
-        return []
 
+        return secondary
+
+    else:
+        return dict()
     
