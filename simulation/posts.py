@@ -1,6 +1,5 @@
 import numpy as np
-from users import topics
-
+from simulation.users import topics
 
 related_topics = {
     "sports": ["fitness", "self_improvement", "travel"],
