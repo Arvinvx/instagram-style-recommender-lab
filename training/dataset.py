@@ -8,3 +8,4 @@ df = pd.read_csv("data/interactions.csv")
 posts = load_posts()
 
 
+post.duration = posts[df['post_id']].duration
