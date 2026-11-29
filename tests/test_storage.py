@@ -1,3 +1,5 @@
+# This test checks whether the save/load system actually works.
+
 from simulation.users import users
 from simulation.posts import posts
 from simulation.storage import save_users, save_posts, load_users, load_posts
