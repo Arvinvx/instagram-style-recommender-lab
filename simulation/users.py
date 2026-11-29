@@ -4,7 +4,7 @@ topics = ['sports', 'music', 'technology', 'travel', 'food', 'fashion', 'movies'
 
 
 class User:
-    def __init__(self , unique_id , interests, curiosity , patience , history):
+    def __init__(self , unique_id , interests, curiosity , patience):
         self.unique_id = unique_id
         self.interests = interests        
         self.curiosity = curiosity
