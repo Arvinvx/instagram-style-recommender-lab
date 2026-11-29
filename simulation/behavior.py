@@ -24,8 +24,10 @@ def calculate_watch_time(user, post, relevance):
     C = user.curiosity * 0.1 * (1 - relevance)   # It makes curiosity matter more when the user is less interested in the video, and less when they're already interested.
 
     F = R + Q + P + C + noise # percent of the video the user will watch like %50 of the video or %100 of the video or ....
-    if F < 0:
-        F = 0
+
+    F = np.clip(F, 0, 1)
+
+    
     watch_time = post.duration * F # actual watch time in seconds based on the percentage of the video the user will watch.
     return watch_time
 
