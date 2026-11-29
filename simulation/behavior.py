@@ -55,7 +55,7 @@ def simulate_interaction(user, post):
     else:
         skip = False
 
-        
+    P_share = 0.15 * (0.4 * relevance + 0.4 * post.quality_score + 0.2 * watch_fraction)
         
     
 
