@@ -4,3 +4,7 @@ from simulation.behavior import calculate_relevance, calculate_watch_time, simul
 
 user = users[0]
 post = posts[0]
+
+
+interaction = simulate_interaction(user, post)
+print(interaction)
