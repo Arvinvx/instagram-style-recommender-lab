@@ -54,6 +54,8 @@ def simulate_interaction(user, post):
         skip = True
     else:
         skip = False
+
+        
         
     
 
