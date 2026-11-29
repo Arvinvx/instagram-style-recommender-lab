@@ -1,4 +1,4 @@
-class Posts:
+class Post:
     def __init__(self, unique_id , topic , secondary_topics , quality_score , duration , creator_id , published_time):
         self.unique_id = unique_id
         self.topic = topic
