@@ -1,6 +1,6 @@
 import numpy as np
 
-topics = ['sports', 'music', 'technology', 'travel', 'food', 'fashion', 'movies', 'books', 'rich_lifestyle', 'gaming']
+topics = ['sports', 'music', 'technology', 'travel', 'food', 'fashion', 'movies', 'books', 'rich_lifestyle', 'gaming', 'art', 'photography', 'fitness', 'politics', 'science', 'history', 'nature', 'education', 'self_improvement', 'finance']
 
 
 class User:
