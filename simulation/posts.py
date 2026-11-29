@@ -7,3 +7,5 @@ class Post:
         self.duration = duration
         self.creator_id = creator_id
         self.published_time = published_time
+
+def generate_topic(num_posts):
