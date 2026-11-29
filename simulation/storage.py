@@ -27,9 +27,12 @@ def save_posts(posts):
         json.dump(data, file, indent=4)
 
 def load_users():
-    users = []
     with open(file_path_users, "r") as file:
         data = json.load(file)
+        users = []
+        for user_data in data:
+            user = User(
+
     
 
 def load_posts():
