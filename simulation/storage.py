@@ -38,5 +38,5 @@ def load_users():
     return users
 
 def load_posts():
-     with open(file_path_users, "r") as file:
+     with open(file_path_posts, "r") as file:
             data = json.load(file)
