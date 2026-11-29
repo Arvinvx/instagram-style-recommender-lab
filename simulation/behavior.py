@@ -50,7 +50,10 @@ def simulate_interaction(user, post):
     else :
         like = True
 
-    if 
+    if watch_fraction < 0.1:
+        skip = True
+    else:
+        skip = False
         
     
 
