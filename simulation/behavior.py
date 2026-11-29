@@ -35,6 +35,7 @@ def calculate_watch_time(user, post, relevance):
 def simulate_interaction(user, post):
     relevance = calculate_relevance(user, post)
     watch_time = calculate_watch_time(user, post, relevance)
+    watch_fraction = watch_time / post.duration
 
 
     
