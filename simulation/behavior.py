@@ -1,6 +1,5 @@
 import math
 
-
 def calculate_relevance(user,post):
 
     interestinpost = user.interests[post.topic]  # Gets the user's interest in the main topic
