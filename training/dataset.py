@@ -32,11 +32,13 @@ class InteractionDataset(Dataset):
         self.user_ids = torch.tensor(data["user_id"].to_numpy(), dtype=torch.long)
         self.post_ids = torch.tensor(data["post_id"].to_numpy(), dtype=torch.long)
         self.scores = torch.tensor(data["engagement_score"].to_numpy(), dtype=torch.float32)
+        
     def __len__(self):
         return len(self.df) 
-    def __getitem__(self, idx):
+    
+    def __getitem__(self, index):
         return {
-            "user_id": self.user_ids[idx],
-            "post_id": self.post_ids[idx],
-            "engagement_score": self.scores[idx],
+            "user_id": self.user_ids[index],
+            "post_id": self.post_ids[index],
+            "engagement_score": self.scores[index],
         }
