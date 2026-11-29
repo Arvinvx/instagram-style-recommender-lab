@@ -4,11 +4,11 @@ topics = ['sports', 'music', 'technology', 'travel', 'food', 'fashion', 'movies'
 
 
 class User:
-    def __init__(self , unique_id , interests, curiosity , Patience):
+    def __init__(self , unique_id , interests, curiosity , patience):
         self.unique_id = unique_id
         self.interests = interests        
         self.curiosity = curiosity
-        self.Patience = Patience
+        self.Patience = patience
 
 
 def generate_interests():
@@ -31,11 +31,11 @@ def generate_interests():
     return interests
 
 
-list = []
+users = []
 
 for i in range(1000):
     curiosity = np.random.uniform(0.0, 1.0)
-    Patience = np.random.uniform(0.0, 1.0)
+    patience = np.random.uniform(0.0, 1.0)
 
-    user = User(i, generate_interests(), curiosity, Patience)
-    list.append(user)
+    user = User(i, generate_interests(), curiosity, patience)
+    users.append(user)
