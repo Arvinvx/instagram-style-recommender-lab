@@ -26,7 +26,7 @@ def calculate_watch_time(user, post, relevance):
 
     F = R + Q + P + C + noise # percent of the video the user will watch like %50 of the video or %100 of the video or ....
 
-    F = np.clip(F, 0, 1)
+    F = np.clip(F, 0, 1) # same as if else statement, if F < 0 then F = 0, if F > 1 then F = 1, else F = F
 
     
     watch_time = post.duration * F # actual watch time in seconds based on the percentage of the video the user will watch.
