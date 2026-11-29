@@ -7,5 +7,5 @@ from simulation.behavior import simulate_interaction
 users = load_users()
 posts = load_posts()
 
-for i in users:
-    np.random.choice(posts, size=200, replace=False)
+for user in users:
+    selected_posts = np.random.choice(posts, size=200, replace=False)
