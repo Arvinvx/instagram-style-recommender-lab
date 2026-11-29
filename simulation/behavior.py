@@ -40,21 +40,34 @@ def simulate_interaction(user, post):
     
     P_like = 0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction
     P_share = 0.15 * (0.4 * relevance + 0.4 * post.quality_score + 0.2 * watch_fraction)
-        P_replay = 0.1 * (0.3 * relevance + 0.2 * post.quality_score + 0.5 * watch_fraction)
-        P_comment = 0.05 * (0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction)
-        P_save = 0.1 * (0.5 * relevance + 0.4 * post.quality_score + 0.1 * watch_fraction)
-        P_see_less = 0.1 * (0.7 * (1 - relevance) + 0.3 * (1 - watch_fraction)) # Basically, the less the user likes and watches a video, the higher the probability.
-        P_follow = 0.03 * (0.5 * relevance + 0.3 * post.quality_score + 0.2 * watch_fraction)
+    P_replay = 0.1 * (0.3 * relevance + 0.2 * post.quality_score + 0.5 * watch_fraction)
+    P_comment = 0.05 * (0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction)
+    P_save = 0.1 * (0.5 * relevance + 0.4 * post.quality_score + 0.1 * watch_fraction)
+    P_see_less = 0.1 * (0.7 * (1 - relevance) + 0.3 * (1 - watch_fraction)) # Basically, the less the user likes and watches a video, the higher the probability.
+    P_follow = 0.03 * (0.5 * relevance + 0.3 * post.quality_score + 0.2 * watch_fraction)
 
 
-        like = np.random.random() < P_like
-        skip = watch_fraction < 0.1
-        share = np.random.random() < P_share
-        replay = np.random.random() < P_replay
-        comment = np.random.random() < P_comment
-        save = np.random.random() < P_save
-        see_less = np.random.random() < P_see_less
-        follow = np.random.random() < P_follow
+
+    like = np.random.random() < P_like
+    skip = watch_fraction < 0.1
+    share = np.random.random() < P_share
+    replay = np.random.random() < P_replay
+    comment = np.random.random() < P_comment
+    save = np.random.random() < P_save
+    see_less = np.random.random() < P_see_less
+    follow = np.random.random() < P_follow
+
+    return {
+    "watch_time": watch_time,
+    "like": like,
+    "skip": skip,
+    "share": share,
+    "replay": replay,
+    "comment": comment,
+    "save": save,
+    "see_less": see_less,
+    "follow": follow
+    }
 
 
 # Post weight represents how strongly a topic is present in the video
