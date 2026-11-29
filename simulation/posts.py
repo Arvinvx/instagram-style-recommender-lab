@@ -58,3 +58,8 @@ quality_score = np.random.uniform(0.0, 1.0)
 duration = np.random.uniform(5, 60) # Duration in seconds
 creator_id = np.random.randint(1, 1001) # Assuming there are 1000 creators
 published_time = np.random.randint(-30, 1) 
+
+
+for i in range(20000):
+    posts = []
+    
