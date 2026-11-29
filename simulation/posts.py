@@ -42,5 +42,7 @@ def generate_topic():
 
 def generate_secondary_topics(topic):
     related = related_topics.get(topic)
-    
-    
+    if related:
+        return np.random.choice(related, size=2, replace=False).tolist()
+    else:
+        return []
