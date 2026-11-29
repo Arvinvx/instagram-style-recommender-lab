@@ -5,6 +5,7 @@ from simulation.behavior import calculate_relevance, calculate_watch_time, simul
 user = users[0]
 post = posts[0]
 
-while assert 0 <= relevance <= 1
-interaction = simulate_interaction(user, post)
-print(interaction)
+for i in range(1000):
+    
+    interaction = simulate_interaction(user, post)
+    print(interaction)
