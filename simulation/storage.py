@@ -32,9 +32,10 @@ def load_users():
         users = []
         for user_data in data:
             history = user_data.pop("history", [])
-        user = User(**user_data) # convert dictionary to User object
-
-    
+            user = User(**user_data) # convert dictionary to User object
+            user.history = history
+            users.append(user)
+    return users
 
 def load_posts():
     pass
