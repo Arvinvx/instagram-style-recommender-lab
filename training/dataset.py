@@ -50,4 +50,5 @@ print(len(dataset))
 print(dataset[0])
 
 
-#Why? During training, our neural network needs to receive interaction data to learn from. __getitem__() allows PyTorch to retrieve that data.
+
+# __getitem__ ---> Why? During training, our neural network needs to receive interaction data to learn from. __getitem__() allows PyTorch to retrieve that data.
