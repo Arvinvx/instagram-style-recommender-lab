@@ -47,7 +47,7 @@ def generate_secondary_topics(topic):
     if related:
         secondary = np.random.choice(related, size=2, replace=False)
         for sec_topic in secondary:
-            secondary[secondary_topics] = np.random.uniform(0, 1)
+            secondary[secondary_topics] = np.random.uniform(0.1, 0.7)
 
         return secondary_topics
 
