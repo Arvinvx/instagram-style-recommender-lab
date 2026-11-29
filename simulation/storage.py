@@ -12,16 +12,24 @@ file_path_users = DATA_DIR / "users.json"
 file_path_posts = DATA_DIR / "posts.json"
 
 
-def save_users():
+def save_users(users):
+    data = []
+    for user in users:
+        data.append(vars(user))
     with open(file_path_users, "w") as file:
         json.dump(data, file, indent=4)
 
-def save_posts():
+def save_posts(posts):
+    data = []
+    for post in posts:
+        data.append(vars(post))
     with open(file_path_posts, "w") as file:
         json.dump(data, file, indent=4)
 
 def load_users():
-    pass
+    with open(file_path_users, "r") as file:
+        data = json.load(file)
+    
 
 def load_posts():
     pass
