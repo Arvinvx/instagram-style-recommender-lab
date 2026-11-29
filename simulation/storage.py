@@ -47,5 +47,4 @@ def load_posts():
             posts.append(post)
     return posts
 
-# This folder is because we want to store the data in a separate folder called "data" which is located in the parent directory of the current file.
-# The reason 
+# The data folder stores users and posts so we can reuse the same data across multiple runs instead of generating new data every time.
