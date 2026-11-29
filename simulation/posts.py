@@ -55,10 +55,9 @@ def generate_secondary_topics(topic):
         return {}
 
 
-
+posts = []
 
 for i in range(20000):
-    posts = []
     unique_id = i
     topic = generate_topic()
     secondary_topics = generate_secondary_topics(topic)
@@ -66,3 +65,6 @@ for i in range(20000):
     duration = np.random.uniform(5, 60) # Duration in seconds
     creator_id = np.random.randint(1, 1001) # Assuming there are 1000 creators
     published_time = np.random.randint(-30, 1) 
+
+    post = Post(unique_id, topic, secondary_topics, quality_score, duration, creator_id, published_time)
+    posts.append(post)
