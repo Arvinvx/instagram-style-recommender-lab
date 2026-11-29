@@ -35,3 +35,8 @@ class InteractionDataset(Dataset):
     def __len__(self):
         return len(self.df) 
     def __getitem__(self, idx):
+        return {
+            "user_id": self.user_ids[idx],
+            "post_id": self.post_ids[idx],
+            "engagement_score": self.scores[idx],
+        }
