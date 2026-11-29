@@ -19,7 +19,7 @@ df["engagement_score"] = (
     + 0.25 * df["like"]
     + 0.15 * df["replay"]
     + 0.15 * df["follow"]
-    + 0.10 * df["save"]
+    + 0.10 * df["save"]\v
     + 0.05 * df["comment"]
     - 0.15 * df["skip"]
     - 0.40 * df["see_less"]
@@ -32,7 +32,7 @@ class InteractionDataset(Dataset):
         self.user_ids = torch.tensor(data["user_id"].to_numpy(), dtype=torch.long)
         self.post_ids = torch.tensor(data["post_id"].to_numpy(), dtype=torch.long)
         self.scores = torch.tensor(data["engagement_score"].to_numpy(), dtype=torch.float32)
-        
+
     def __len__(self):
         return len(self.df) 
     
@@ -42,3 +42,9 @@ class InteractionDataset(Dataset):
             "post_id": self.post_ids[index],
             "engagement_score": self.scores[index],
         }
+
+
+dataset = InteractionDataset(df)
+
+print(len(dataset))
+print(dataset[0])
