@@ -56,4 +56,5 @@ def generate_secondary_topics(topic):
 
 quality_score = np.random.uniform(0.0, 1.0)
 duration = np.random.uniform(5, 60) # Duration in seconds
-creator_id = np.random.randint(1, 1000) # Assuming there are 1000 creators
+creator_id = np.random.randint(1, 1001) # Assuming there are 1000 creators
+published_time = np.random.randint(1, 1000000) # Random timestamp for published time
