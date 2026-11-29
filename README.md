@@ -6,28 +6,30 @@ An independent research project for building and studying an Instagram-style rec
 
 The implemented simulator generates 1,000 users with topic interests, curiosity, and patience, and 20,000 posts with topics, quality, duration, creators, and publish times. It models relevance, watch time, likes, skips, shares, replays, comments, saves, “see less,” and follows. A script checks 1,000 sampled interactions.
 
-Data persistence is in progress. Saving users and posts is implemented; loading users has been started, and loading posts is still a placeholder. Synthetic training data generation is also planned. No neural networks, FAISS retrieval, or ranking models are implemented yet.
+User and post JSON persistence now has save/load round-trip checks. The training pipeline generates 200,000 synthetic user/post interactions and writes them to `data/interactions.csv`. A PyTorch `InteractionDataset` computes an engagement score and exposes IDs and scores for future model training. No neural networks, FAISS retrieval, or ranking models are implemented yet.
 
-## Run the current simulation check
+## Run the Phase 1 pipeline
 
 Use Python 3.12 or another compatible Python version:
 
 ```bash
 python -m pip install -r requirements.txt
 python -m tests.test_simulation
+python -m tests.test_storage
+python -m training.generate_data
+python -m training.dataset
 ```
 
-The modules currently generate users and posts when imported. The check samples 1,000 interactions and prints average watch fractions for high and low relevance groups.
+Run these commands from the repository root in the shown order. The modules currently generate users and posts when imported. The simulation check samples 1,000 interactions; the storage check creates `data/users.json` and `data/posts.json`, which the training script reads. Generated data is ignored by Git.
 
 ## Research roadmap
 
-1. Complete persistence and generate synthetic training examples.
-2. Build Two-Tower retrieval and FAISS indexing.
-3. Add early ranking, multi-task late ranking, value modeling, and re-ranking.
-4. Add data collection, retraining, and recommendation feedback loops.
-5. Study evolving preferences, exploration, and filter bubbles.
+1. Build Two-Tower retrieval and FAISS indexing.
+2. Add early ranking, multi-task late ranking, value modeling, and re-ranking.
+3. Add data collection, retraining, and recommendation feedback loops.
+4. Study evolving preferences, exploration, and filter bubbles.
 
-The planned model stack includes PyTorch, Pandas, and FAISS. Those packages are not required for the current Phase 1 code.
+PyTorch and Pandas are used by the current data pipeline. FAISS is planned for retrieval.
 
 ## History
 
