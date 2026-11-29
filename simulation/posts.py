@@ -39,3 +39,5 @@ class Post:
 
 def generate_topic():
     return np.random.choice(topics)
+
+def generate_secondary_topics(topic):
