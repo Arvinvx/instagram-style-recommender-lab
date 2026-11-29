@@ -1,4 +1,3 @@
-import math
 import numpy as np
 
 def calculate_relevance(user,post): # How closely the video's topics match the user's interests.
