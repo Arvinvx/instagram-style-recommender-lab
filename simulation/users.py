@@ -40,3 +40,4 @@ for i in range(1000):
 
     user = User(i, generate_interests(), curiosity, patience)
     users.append(user)
+    
