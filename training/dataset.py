@@ -10,5 +10,7 @@ posts = load_posts()
 durations = {}
 for post in posts:
     durations[post.unique_id] = post.duration
-    
+
 watch_fractions = df["watch_time"] / df["post_id"].map(durations)
+
+F = 0.40 * watch_fractions + 0.60 * df["like"]
