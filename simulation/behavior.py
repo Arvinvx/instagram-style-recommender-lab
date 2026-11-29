@@ -35,7 +35,9 @@ def calculate_watch_time(user, post, relevance):
 def simulate_interaction(user, post):
     relevance = calculate_relevance(user, post)
     watch_time = calculate_watch_time(user, post, relevance)
-    watch_fraction = watch_time / post.duration
+    watch_fraction = watch_time / post.duration # the percentage of the video the user watched
+
+    
     P = 0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction
 
     
