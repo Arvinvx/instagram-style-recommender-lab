@@ -40,3 +40,7 @@ def load_users():
 def load_posts():
      with open(file_path_posts, "r") as file:
             data = json.load(file)
+            posts = []
+            for post_data in data:
+                post = Post(**post_data)
+                posts.append(post)
