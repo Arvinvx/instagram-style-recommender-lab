@@ -5,4 +5,4 @@ from simulation.storage import load_users, load_posts
 from simulation.behavior import simulate_interaction
 
 
-for i in load_users
+for i in users
