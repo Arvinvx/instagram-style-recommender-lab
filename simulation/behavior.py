@@ -44,6 +44,7 @@ def simulate_interaction(user, post):
     
     P = 0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction
     P_share = 0.15 * (0.4 * relevance + 0.4 * post.quality_score + 0.2 * watch_fraction)
+    P_replay = 0.1 * (0.3 * relevance + 0.2 * post.quality_score + 0.5 * watch_fraction)
 
 
     if P < random:
