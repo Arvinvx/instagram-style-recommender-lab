@@ -21,7 +21,8 @@ def calculate_watch_time(user, post, relevance):
     P = user.patience * 0.15
     C = user.curiosity * 0.1
 
-    watch_time = R + Q + P + C
+    F = R + Q + P + C
+    watch_time = post.duration * F
     return watch_time
 
 def simulate_interaction(user, post):
