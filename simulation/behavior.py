@@ -15,6 +15,9 @@ def calculate_relevance(user,post): # How closely the video's topics match the u
 
 
 def calculate_watch_time(user, post, relevance):
+    noise = np.random.normal(0, 0.05)
+
+
     R = relevance * 0.5
     Q = post.quality_score * 0.25
     P = user.patience * 0.15
