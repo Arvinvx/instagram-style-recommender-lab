@@ -45,6 +45,11 @@ def simulate_interaction(user, post):
     P = 0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction
     P_share = 0.15 * (0.4 * relevance + 0.4 * post.quality_score + 0.2 * watch_fraction)
     P_replay = 0.1 * (0.3 * relevance + 0.2 * post.quality_score + 0.5 * watch_fraction)
+    P_comment = 0.05 * (0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction)
+    P_save = 0.1 * (0.5 * relevance + 0.4 * post.quality_score + 0.1 * watch_fraction)
+    P_see_less = 0.1 * (0.7 * (1 - relevance) + 0.3 * (1 - watch_fraction))
+    P_follow = 0.03 * (0.5 * relevance + 0.3 * post.quality_score + 0.2 * watch_fraction)
+
 
 
     
