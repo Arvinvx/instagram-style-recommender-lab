@@ -19,7 +19,7 @@ df["engagement_score"] = (
     + 0.25 * df["like"]
     + 0.15 * df["replay"]
     + 0.15 * df["follow"]
-    + 0.10 * df["save"]\v
+    + 0.10 * df["save"]
     + 0.05 * df["comment"]
     - 0.15 * df["skip"]
     - 0.40 * df["see_less"]
