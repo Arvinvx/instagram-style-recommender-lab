@@ -30,3 +30,5 @@ def simulate_interaction(user, post):
 
 
 # Post weight represents how strongly a topic is present in the video
+
+# For C in calculate_watch_time, We make curiosity affect watch time more when relevance is low and less when relevance is high, without changing the user's actual curiosity value.
