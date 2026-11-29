@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 
+from simulation import posts
 from simulation.users import User
 from simulation.posts import Post
 
@@ -44,4 +45,4 @@ def load_posts():
             for post_data in data:
                 post = Post(**post_data)
                 posts.append(post)
-    return posts
+            return posts
