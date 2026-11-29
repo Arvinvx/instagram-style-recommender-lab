@@ -14,7 +14,6 @@ for i in range(1000):
 
     user = np.random.choice(users)
     post = np.random.choice(posts)
-    watch_fraction = interaction["watch_time"] / post.duration
 
     relevance = calculate_relevance(user, post)
     interaction = simulate_interaction(user, post)
@@ -22,6 +21,8 @@ for i in range(1000):
     assert 0 <= relevance <= 1
     assert 0 <= interaction["watch_time"] <= post.duration
     assert len(interaction) == 9
+
+    watch_fraction = interaction["watch_time"] / post.duration
 
     if relevance > 0.7:
         high_relevance.append(watch_fraction)
