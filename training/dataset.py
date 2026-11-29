@@ -13,4 +13,14 @@ for post in posts:
 
 watch_fractions = df["watch_time"] / df["post_id"].map(durations)
 
-F = 0.40 * watch_fractions + 0.30 * df["share"] + 0.25 * df["like"]
+df["engagement_score"] = (
+    0.40 * watch_fractions
+    + 0.30 * df["share"]
+    + 0.25 * df["like"]
+    + 0.15 * df["replay"]
+    + 0.15 * df["follow"]
+    + 0.10 * df["save"]
+    + 0.05 * df["comment"]
+    - 0.15 * df["skip"]
+    - 0.40 * df["see_less"]
+)
