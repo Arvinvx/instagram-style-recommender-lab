@@ -36,10 +36,6 @@ def simulate_interaction(user, post):
     relevance = calculate_relevance(user, post)
     watch_time = calculate_watch_time(user, post, relevance)
     watch_fraction = watch_time / post.duration # the percentage of the video the user watched
-    random = np.random.random()
-
-    like = False
-    skip = False
 
     
     P = 0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction
@@ -47,27 +43,19 @@ def simulate_interaction(user, post):
     P_replay = 0.1 * (0.3 * relevance + 0.2 * post.quality_score + 0.5 * watch_fraction)
     P_comment = 0.05 * (0.5 * relevance + 0.2 * post.quality_score + 0.3 * watch_fraction)
     P_save = 0.1 * (0.5 * relevance + 0.4 * post.quality_score + 0.1 * watch_fraction)
-    P_see_less = 0.1 * (0.7 * (1 - relevance) + 0.3 * (1 - watch_fraction))
+    P_see_less = 0.1 * (0.7 * (1 - relevance) + 0.3 * (1 - watch_fraction)) # Basically, the less the user likes and watches a video, the higher the probability.
     P_follow = 0.03 * (0.5 * relevance + 0.3 * post.quality_score + 0.2 * watch_fraction)
 
 
 
-    
-
-    if P < random:
-        like = False
-    else :
-        like = True
-
-    if watch_fraction < 0.1:
-        skip = True
-    else:
-        skip = False
-
-    if P_share > np.random.random():
-        share = True
-    else:
-        share = False
+    like = np.random.random() < P
+    skip = watch_fraction < 0.1
+    share = np.random.random() < P_share
+    replay = np.random.random() < P_replay
+    comment = np.random.random() < P_comment
+    save = np.random.random() < P_save
+    see_less = np.random.random() < P_see_less
+    follow = np.random.random() < P_follow
     
 
 
