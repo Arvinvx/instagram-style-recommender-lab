@@ -4,11 +4,12 @@ topics = ['sports', 'music', 'technology', 'travel', 'food', 'fashion', 'movies'
 
 
 class User:
-    def __init__(self , unique_id , interests, curiosity , patience):
+    def __init__(self , unique_id , interests, curiosity , patience , history):
         self.unique_id = unique_id
         self.interests = interests        
         self.curiosity = curiosity
         self.patience = patience
+        self.history = []
 
 
 def generate_interests():
