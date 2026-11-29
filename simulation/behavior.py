@@ -58,14 +58,14 @@ def simulate_interaction(user, post):
     follow = np.random.random() < P_follow
 
     return {
-    "watch_time": watch_time,
-    "like": like,
-    "skip": skip,
-    "share": share,
-    "replay": replay,
-    "comment": comment,
-    "save": save,
-    "see_less": see_less,
+        "watch_time": watch_time,
+        "like": like,
+        "skip": skip,
+        "share": share,
+        "replay": replay,
+        "comment": comment,
+        "save": save,
+        "see_less": see_less,
         "follow": follow
     }
 
