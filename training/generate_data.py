@@ -19,3 +19,4 @@ for user in users: # Outer loop: Goes through each of the 1,000 users.
         **interaction # adds interaction stuff
         }
         records.append(record)
+df = pd.DataFrame(records)
