@@ -13,7 +13,7 @@ for post in posts:
 
 watch_fractions = df["watch_time"] / df["post_id"].map(durations)
 
-df["engagement_score"] = (
+df["engagement_score"] = ( # the score for how much the user liked the post, based on their interactions with it. 
     0.40 * watch_fractions
     + 0.30 * df["share"]
     + 0.25 * df["like"]
@@ -37,6 +37,7 @@ class InteractionDataset(Dataset):
         return len(self.df) 
     
     def __getitem__(self, index):
+        
         return {
             "user_id": self.user_ids[index],
             "post_id": self.post_ids[index],
