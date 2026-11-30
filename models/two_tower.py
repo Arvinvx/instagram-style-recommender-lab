@@ -30,7 +30,7 @@ class TwoTower(nn.Module):
         return dot
 
 if __name__ == "__main__":
-    model = TwoTower(1000, 20000, 32) #pytorch automactilly calls forward because of the __call__ method of nn.Module
+    model = TwoTower(1000, 20000, 32) # Pytorch automactilly calls forward because of the __call__ method of nn.Module
 
     user_id = torch.tensor(0)
     post_id = torch.tensor(10)
