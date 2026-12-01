@@ -36,13 +36,14 @@ epochs = [] # stores the average loss after each complete epoch.
 
 for epoch in range(10):
     average_loss = 0 
-
+    model.train()
     for batch in train_loader:
         user_id = batch['user_id']
         post_id = batch['post_id']
         engagement_score = batch['engagement_score']
         predicted_score = model(user_id, post_id) # because of the __call__ method of nn.Module, this will call the forward method of the model its not connected to the variable model i mean it is but it is not the same as calling model.forward(user_id, post_id)
         loss_value = loss(predicted_score, engagement_score)
+
         print(f"Epoch {epoch+1}, Batch Loss: {loss_value.item()}") # we print the loss value of each batch
         adam.zero_grad()
         loss_value.backward()
@@ -51,8 +52,29 @@ for epoch in range(10):
 
     equation_to_averege = average_loss / len(train_loader) # we divide the total loss by the number of batches to get the average loss
     epochs.append(equation_to_averege) 
-    torch.save(model.state_dict(), "model_weights.pth")
     print(f"Epoch {epoch+1}: Average Loss = {equation_to_averege}")
+
+    model.eval() # we set the model to evaluation mode so that it does not update the weights during validation
+
+    with torch.no_grad(): # dont save the gradients during validation because we are not training the model during validation
+
+        averge_val_loss = 0
+        for batch in validate_loader:
+            user_id = batch['user_id']
+            post_id = batch['post_id']
+            engagement_score = batch['engagement_score']
+            predicted_score = model(user_id, post_id)
+            loss_value = loss(predicted_score, engagement_score)
+            print(f"Epoch {epoch+1}, Validation Batch Loss: {loss_value.item()}") # we print the loss value of each validation batch
+            averge_val_loss += loss_value.item()
+
+        average_val_loss = averge_val_loss / len(validate_loader) 
+        print(f"Epoch {epoch+1}: Average Validation Loss = {average_val_loss}")
+
+
+    torch.save(model.state_dict(), "model_weights.pth")
+
+
 
 
 # batch is part of the dataset 
