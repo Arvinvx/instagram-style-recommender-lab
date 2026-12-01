@@ -29,4 +29,4 @@ df.to_csv("data/interactions.csv", index=False)
 
 print(df.shape)
 print(df.isnull().sum())
-print(df.duplicated(subset=["user_id", "post_id"]).sum())
+print(df.duplicated(subset=["user_id", "post_id"]).sum())   

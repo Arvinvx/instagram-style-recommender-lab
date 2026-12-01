@@ -27,7 +27,7 @@ class TwoTower(nn.Module):
         post_vector = self.post_embedding(post_id)
         result = torch.mul(user_vector, post_vector) # we mulitply the vecotrs of each user and post
         dot = torch.sum(result, dim=-1) # we add all the values of the vector to get a single value
-        return dot
+        return dot 
 
 if __name__ == "__main__":
     model = TwoTower(1000, 20000, 32) # Pytorch automactilly calls forward because of the __call__ method of nn.Module

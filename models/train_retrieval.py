@@ -1,6 +1,8 @@
+
 import pandas as pd
 import torch.nn as nn
 import torch.optim as optim
+import torch
 
 from training.dataset import InteractionDataset, df
 from torch.utils.data import DataLoader
@@ -10,21 +12,48 @@ from simulation.storage import load_users, load_posts
 
 
 users = load_users()
-num_users = len(users)
-
 posts = load_posts()
+
+num_users = len(users)
 num_posts = len(posts)
 
-criterion = nn.MSELoss()
+embedding_dim = 32
+generator = torch.Generator().manual_seed(42)
 
-dataset = InteractionDataset(df)
+dataset = InteractionDataset(df)   
+train_set, val_set,  = random_split(
+    dataset, [0.8, 0.2], generator=generator
+)
 
-train_dataset, val_dataset = random_split(dataset, [0.8, 0.2])  
+train_loader = DataLoader(train_set, batch_size=64, shuffle=True)
+validate_loader = DataLoader(val_set, batch_size=64, shuffle=False)
 
-loader_train = DataLoader(train_dataset, batch_size=256, shuffle=True) # shuffle randomizes the order of the data points in each epoch, which can help improve model generalization and prevent overfitting.
-loader_val = DataLoader(val_dataset, batch_size=256, shuffle=False)  # Because the model doesn't learn during validation so shuffle is not necessary.
+model = TwoTower(num_users, num_posts, embedding_dim)
+loss = nn.MSELoss()
+adam = optim.Adam(model.parameters(), lr=0.001)
 
-model = TwoTower(num_users, num_posts, 32)
+epochs = [] # stores the average loss after each complete epoch.
 
-optimizer = optim.Adam(model.parameters(), lr=0.001) # Adam uses the history of gradients to decide how far and in which direction to update each weight. (its like sgd but better)
-# model.parameters() gives the optimizer all the trainable weights inside our model. We're essentially telling Adam: These are the weights you're responsible for updating.
+for epoch in range(10):
+    average_loss = 0 
+
+    for batch in train_loader:
+        user_id = batch['user_id']
+        post_id = batch['post_id']
+        engagement_score = batch['engagement_score']
+        predicted_score = model(user_id, post_id) # because of the __call__ method of nn.Module, this will call the forward method of the model its not connected to the variable model i mean it is but it is not the same as calling model.forward(user_id, post_id)
+        loss_value = loss(predicted_score, engagement_score)
+        print(f"Epoch {epoch+1}, Batch Loss: {loss_value.item()}") # we print the loss value of each batch
+        adam.zero_grad()
+        loss_value.backward()
+        adam.step()
+        average_loss += loss_value.item() # we add the loss value of each batch to the average loss
+
+    equation_to_averege = average_loss / len(train_loader) # we divide the total loss by the number of batches to get the average loss
+    epochs.append(equation_to_averege) 
+    torch.save(model.state_dict(), "model_weights.pth")
+    print(f"Epoch {epoch+1}: Average Loss = {equation_to_averege}")
+
+
+# batch is part of the dataset 
+# epoch is a complete pass through the entire dataset
