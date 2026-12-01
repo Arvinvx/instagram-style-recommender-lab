@@ -1,4 +1,3 @@
-
 import pandas as pd
 import torch.nn as nn
 import torch.optim as optim
@@ -73,8 +72,6 @@ for epoch in range(10):
 
 
     torch.save(model.state_dict(), "model_weights.pth")
-
-
 
 
 # batch is part of the dataset 
