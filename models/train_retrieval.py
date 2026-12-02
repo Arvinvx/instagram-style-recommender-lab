@@ -27,13 +27,13 @@ train_set, val_set,  = random_split(
 train_loader = DataLoader(train_set, batch_size=64, shuffle=True)
 validate_loader = DataLoader(val_set, batch_size=64, shuffle=False)
 
-model = TwoTower(num_users, num_posts, embedding_dim)
+model = TwoTower(num_users, num_posts, embedding_dim) 
 loss = nn.MSELoss()
 adam = optim.Adam(model.parameters(), lr=0.001)
 
 epochs = [] # stores the average loss after each complete epoch.
 
-for epoch in range(10):
+for epoch in range(7):
     average_loss = 0 
     model.train()
     for batch in train_loader:

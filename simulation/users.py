@@ -34,7 +34,7 @@ def generate_interests():
 
 users = []
 
-for i in range(1000):
+for i in range(5000):
     curiosity = np.random.uniform(0.0, 1.0)
     patience = np.random.uniform(0.0, 1.0)
 

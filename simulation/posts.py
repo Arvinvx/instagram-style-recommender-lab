@@ -67,3 +67,4 @@ for i in range(20000):
 
     post = Post(unique_id, topic, secondary_topics, quality_score, duration, creator_id, published_time)
     posts.append(post)
+
