@@ -73,6 +73,5 @@ for epoch in range(7):
 
     torch.save(model.state_dict(), "model_weights.pth")
 
-
 # batch is part of the dataset 
 # epoch is a complete pass through the entire dataset
