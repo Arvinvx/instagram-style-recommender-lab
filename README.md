@@ -2,6 +2,10 @@
 
 A recommendation system trained on **synthetic user interactions** to build personalized, social-media-style feeds.
 
+![The re-ranker moves photography from fourth to third for user 935 while user 11's top five stay in the same order.](assets/two-feeds.gif)
+
+*In this run, synthetic users 935 and 11 shared 24 of their 500 candidate posts. No post appeared in both users' top five.*
+
 ## Introduction
 
 Since real-world interaction data from large social media platforms is unavailable for this project, the system generates synthetic users, posts, and interactions to create its own training dataset.
@@ -41,12 +45,6 @@ If a third consecutive post would repeat the same topic, the system brings forwa
 The simulator can generate responses to the resulting feed for controlled experiments on engagement, relevance, and topic diversity.
 
 ## Results
-
-### Two Personalized Feeds
-
-![The re-ranker moves photography from fourth to third for user 935 while user 11's top five stay in the same order.](assets/two-feeds.gif)
-
-In this run, synthetic users 935 and 11 shared 24 of their 500 candidate posts. No post appeared in both users' top five.
 
 ### Ranking Model Evaluation
 
