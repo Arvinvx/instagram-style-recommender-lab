@@ -14,94 +14,31 @@ This is an independent experimental recommendation system, not Instagram's propr
 
 ### 1. Synthetic Data Generation
 
-The simulator generates users with topic interests, curiosity, and patience, alongside posts with topics, quality scores, durations, and other attributes.
+The simulator creates users with different interests, curiosity, and patience, along with posts that vary in topic, quality, and duration.
 
-The behavior simulator calculates relevance and simulates nine user interactions:
-
-- Watch time
-- Like
-- Share
-- Replay
-- Follow
-- Save
-- Comment
-- Skip
-- See less
-
-These interactions are stored in `data/interactions.csv` and used for model training.
+It records nine signals in `data/interactions.csv` for training: watch time, like, share, replay, follow, save, comment, skip, and “see less.”
 
 ### 2. Two-Tower Retrieval
 
-The retrieval model learns a **32-dimensional embedding** for each user and post from historical interactions.
-
-A dot product between the user and post embeddings estimates their relevance.
-
-During inference, FAISS performs vector similarity search to retrieve the **500 highest-scoring candidate posts out of 20,000 available posts**.
+The model learns a **32-dimensional embedding** for each user and post from past interactions. FAISS compares these embeddings by dot product to retrieve the **top 500 candidates from 20,000 posts** for each user.
 
 ### 3. Ranking Model
 
-The ranking model receives a user ID and the retrieved post IDs.
+The ranking model combines its own user and post embeddings into a 64-dimensional vector. A linear layer predicts watch time and eight binary interactions.
 
-It combines separately learned 32-dimensional user and post embeddings into a 64-dimensional input vector. A linear layer then predicts nine user interaction outcomes.
-
-The model is trained using:
-
-- **Mean Squared Error (MSE):** Watch-time prediction.
-- **Binary Cross-Entropy with Logits (BCE):** Binary interaction prediction.
-- **AdamW:** Model parameter optimization.
+Training uses **mean squared error** for watch time, **binary cross-entropy with logits** for the other interactions, and **AdamW** to update the model parameters.
 
 ### 4. Engagement Scoring
 
-The ranking system converts binary predictions into probabilities using sigmoid and combines the predicted interactions into a weighted engagement score.
-
-Each interaction has a manually assigned importance weight. Positive interactions increase the score, while negative interactions such as skipping and selecting "see less" reduce it.
-
-Candidate posts are then sorted according to their engagement scores.
+The system divides predicted watch time by post duration and applies sigmoid to the eight binary predictions. It then sorts candidates by a weighted score. Likes and shares raise the score, while skips and “see less” lower it.
 
 ### 5. Re-ranking
 
-The re-ranking mechanism improves topic diversity by attempting to prevent more than two consecutive posts about the same topic.
-
-When a different-topic post is available, repeated-topic posts are postponed rather than removed.
+If a third consecutive post would repeat the same topic, the system brings forward the next post on a different topic, when available. The displaced post stays in the feed.
 
 ### 6. Behavior Simulation
 
-After feed generation, the behavior simulator can generate user responses to recommended posts.
-
-This enables controlled experiments on engagement, relevance, and content diversity.
-
-## Architecture
-
-```mermaid
-flowchart TD
-    subgraph Training[Model Training]
-        A[Synthetic Users and Posts] --> B[Behavior Simulator]
-        B --> C[Interaction Dataset]
-        C --> D[Two-Tower Training]
-        C --> E[Ranking Training]
-        D --> F[(Trained Retrieval Weights)]
-        E --> G[(Trained Ranking Weights)]
-    end
-
-    subgraph Inference[Recommendation Pipeline]
-        U[User ID] --> H[FAISS Retrieval]
-        F --> H
-        H --> I[500 Candidate Posts]
-        I --> J[Ranking Model]
-        U --> J
-        G --> J
-        J --> K[Engagement Predictions]
-        K --> L[Weighted Scores]
-        L --> M[Sort by Score]
-        M --> N[Re-ranking]
-        N --> O[Personalized Feed]
-        O --> P[Simulated User Interactions]
-    end
-```
-
-Model training and recommendation inference are separate processes. Training learns user embeddings, post embeddings, and model parameters, which are saved and reused during inference.
-
-When generating recommendations, the user ID identifies the corresponding learned user embedding. FAISS compares this embedding against the available post embeddings to retrieve candidates. The ranking model then predicts engagement for those candidates.
+The simulator can generate responses to the resulting feed for controlled experiments on engagement, relevance, and topic diversity.
 
 ## Results
 
@@ -121,10 +58,6 @@ The ranking model achieved a 76.9% reduction in watch-time prediction error comp
 The behavior simulator successfully completed **1,000 sampled interaction tests**, verifying relevance bounds, watch-time bounds, and interaction output length.
 
 End-to-end recommendation and diversity experiment results will be documented after integration.
-
-## Tech Stack
-
-**Python · PyTorch · FAISS · NumPy · Pandas**
 
 ## Installation and Usage
 
