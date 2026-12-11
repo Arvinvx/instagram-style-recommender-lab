@@ -117,6 +117,6 @@ for batch in DataLoader(eval_data, batch_size=32, shuffle=False):
 
 print(f"Baseline loss: {total_baseline_loss / len(DataLoader(eval_data, batch_size=32, shuffle=False))}")
 
-torch.save(model.state_dict(), "model.pth")
-torch.save(user_embedding.state_dict(), "user_embedding.pth")
-torch.save(post_embedding.state_dict(), "post_embedding.pth")
+torch.save(model.state_dict(), "models/weights/model.pth")
+torch.save(user_embedding.state_dict(), "models/weights/user_embedding.pth")
+torch.save(post_embedding.state_dict(), "models/weights/post_embedding.pth")

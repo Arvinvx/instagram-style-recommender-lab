@@ -8,7 +8,7 @@ from models.two_tower import TwoTower
 ### Model importing ###
 
 model = TwoTower(num_users=5000, num_posts=20000, embedding_dim=32) # Creates a new model with random weights.
-weights = torch.load("models/two_tower.pth") # Reads the previously trained weights.
+weights = torch.load("models/weights/two_tower.pth") # Reads the previously trained weights.
 model.load_state_dict(weights)   # Replaces the random weights with the trained weights. 
 
 post_embeddings = model.post_embedding.weight.detach().numpy() # Gets the post embeddings from the model and converts them to a numpy array.

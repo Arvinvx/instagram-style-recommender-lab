@@ -71,7 +71,7 @@ for epoch in range(7):
         print(f"Epoch {epoch+1}: Average Validation Loss = {average_val_loss}")
 
 
-    torch.save(model.state_dict(), "model_weights.pth")
+    torch.save(model.state_dict(), "models/weights/two_tower.pth")
 
 # batch is part of the dataset 
 # epoch is a complete pass through the entire dataset
