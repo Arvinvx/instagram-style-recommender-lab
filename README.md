@@ -42,6 +42,12 @@ The simulator can generate responses to the resulting feed for controlled experi
 
 ## Results
 
+### Two Personalized Feeds
+
+![The re-ranker moves photography from fourth to third for user 935 while user 11's top five stay in the same order.](assets/two-feeds.gif)
+
+In this run, synthetic users 935 and 11 shared 24 of their 500 candidate posts. No post appeared in both users' top five.
+
 ### Ranking Model Evaluation
 
 | Metric | Result |
