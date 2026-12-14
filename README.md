@@ -1,136 +1,82 @@
-# Recommendation System
+# Instagram-Style Recommender Lab
 
-A recommendation system trained on **synthetic user interactions** to build personalized, social-media-style feeds.
+An end-to-end recommendation system trained on synthetic interactions. It retrieves candidates, ranks them by predicted engagement, and reorders repeated topics to produce a personalized feed. This is an independent simulation, not an implementation of Instagram’s proprietary algorithm.
 
-![The re-ranker moves photography from fourth to third for user 935 while user 11's top five stay in the same order.](assets/two-feeds.gif)
+![Two synthetic feeds showing how topic re-ranking changes one user's top five while leaving the other unchanged.](assets/two-feeds.gif)
 
-*In this run, synthetic users 935 and 11 shared 24 of their 500 candidate posts. No post appeared in both users' top five.*
+*In the recorded demo, synthetic users 935 and 11 shared 24 of their 500 retrieval candidates and none of their top-five posts. Re-ranking moved photography from fourth to third for user 935 and left user 11’s top five unchanged. This is a two-user illustration, not a measured improvement across users.*
 
-## Introduction
+## Architecture
 
-Since real-world interaction data from large social media platforms is unavailable for this project, the system generates synthetic users, posts, and interactions to create its own training dataset.
+| Stage | Implementation |
+| --- | --- |
+| Simulate interactions | 5,000 synthetic users and 20,000 posts across 20 topics. Training data samples 200 distinct posts per user without replacement and records watch time plus eight binary actions. |
+| Retrieve | A PyTorch two-tower model learns separate 32-dimensional user and post embeddings. It fits their dot product to a weighted engagement target. CPU FAISS (`IndexFlatIP`) performs exact inner-product search and returns 500 candidates per user. |
+| Rank | Independent 32-dimensional user and post embeddings feed a 64-to-9 linear head. Training uses MSE for watch time and binary cross-entropy with logits for the other eight actions, with AdamW. At inference, predicted watch time is divided by post duration and the binary logits are converted to probabilities. The weighted score rewards signals such as likes and shares and penalizes skips and “see less.” |
+| Re-rank | If the next post would make three consecutive posts with the same primary topic, promote the first remaining post from a different topic, if one exists. No post is dropped; if no alternative exists, allow the repeat. |
+| Serve | `generate_feed(user_id)` runs the ranking and re-ranking stages over that user’s retrieved candidates. `main.py` prints the first 20 post IDs and primary topics for user 11. |
 
-Two trained machine learning models work together to retrieve relevant content and predict user engagement. A re-ranking mechanism then adjusts the feed to improve content diversity.
+**Stack:** Python, PyTorch, NumPy, pandas, and FAISS CPU.
 
-This is an independent experimental recommendation system, not Instagram's proprietary algorithm.
+## Evaluation
 
-## How It Works
+### Ranker validation
 
-### 1. Synthetic Data Generation
+The ranker uses a seeded 80/20 split of interaction rows. The watch-time baseline predicts the mean watch time from the training split for every validation row. These are the logged results from the earlier ranker run documented in this repository:
 
-The simulator creates users with different interests, curiosity, and patience, along with posts that vary in topic, quality, and duration.
-
-It records nine signals in `data/interactions.csv` for training: watch time, like, share, replay, follow, save, comment, skip, and “see less.”
-
-### 2. Two-Tower Retrieval
-
-The model learns a **32-dimensional embedding** for each user and post from past interactions. FAISS compares these embeddings by dot product to retrieve the **top 500 candidates from 20,000 posts** for each user.
-
-### 3. Ranking Model
-
-The ranking model combines its own user and post embeddings into a 64-dimensional vector. A linear layer predicts watch time and eight binary interactions.
-
-Training uses **mean squared error** for watch time, **binary cross-entropy with logits** for the other interactions, and **AdamW** to update the model parameters.
-
-### 4. Engagement Scoring
-
-The system divides predicted watch time by post duration and applies sigmoid to the eight binary predictions. It then sorts candidates by a weighted score. Likes and shares raise the score, while skips and “see less” lower it.
-
-### 5. Re-ranking
-
-If a third consecutive post would repeat the same topic, the system brings forward the next post on a different topic, when available. The displaced post stays in the feed.
-
-### 6. Behavior Simulation
-
-The simulator can generate responses to the resulting feed for controlled experiments on engagement, relevance, and topic diversity.
-
-## Results
-
-### Ranking Model Evaluation
-
-| Metric | Result |
+| Validation metric | Reported result |
 | --- | ---: |
-| Baseline watch-time MSE | 65.02 |
-| Ranking model validation MSE | 15.03 |
-| Watch-time MSE reduction | **76.9%** |
-| Binary interaction validation loss | 0.2106 |
+| Watch-time MSE, constant baseline | 65.02 |
+| Watch-time MSE, ranker | 15.03 |
+| Relative reduction in watch-time MSE | 76.9% |
+| Binary interaction loss (BCE with logits) | 0.2106 |
 
-The ranking model achieved a 76.9% reduction in watch-time prediction error compared with a constant-average baseline.
+This measures prediction on held-out synthetic interaction rows. It does not measure cold-start performance or whether the final feed is better.
 
-### Simulator Verification
+### Retrieval, interest match, and topic diversity
 
-The behavior simulator successfully completed **1,000 sampled interaction tests**, verifying relevance bounds, watch-time bounds, and interaction output length.
+- The retrieval evaluator re-simulates interactions for the retrieved candidates and reports each user’s mean squared error between the FAISS dot-product scores and the simulated weighted engagement values. This measures score error on retrieved pairs, not hit rate, recall, or lift versus a random feed.
+- **Interest match rate:** Measure the share of top-`K` posts whose primary topic is in that synthetic user’s five highest-weight interests. Compare the same users, cutoff, and checkpoint across stages. No aggregate interest-match rate is published in this repository.
+- **Topic diversity:** Count distinct primary topics and consecutive same-topic runs at the same cutoff before and after re-ranking. The GIF above documents one ordering change; there is no published aggregate diversity comparison.
+- The simulator smoke test samples 1,000 user–post pairs and checks relevance bounds, watch-time bounds, and the nine-signal output.
 
-End-to-end recommendation and diversity experiment results will be documented after integration.
+### Engineering decisions and limitations
 
-## Installation and Usage
+Retrieval narrows the search to 500 candidates before the ranker predicts multiple engagement signals. Separating scoring from re-ranking makes the diversity rule easy to inspect without retraining. The rule can change ordering, but it cannot bring back a topic missing from retrieval, and preventing long runs is not the same as maximizing overall topic coverage.
 
-Run all commands from the repository root.
+The ranker is a single linear head over concatenated ID embeddings: its user contribution is constant across a given user’s candidates before duration normalization and the nonlinear scoring transforms. It does not explicitly learn user–post interactions in that head. All results are synthetic and should not be interpreted as real-user engagement.
 
-### Clone the Repository
+## Run locally
+
+Run the commands from the repository root.
 
 ```bash
 git clone https://github.com/Arvinvx/instagram-style-recommender-lab.git
 cd instagram-style-recommender-lab
-```
-
-### Install Dependencies
-
-```bash
 python -m pip install -r requirements.txt
 ```
 
-### Generate Synthetic Data
+**With a matching data and checkpoint snapshot:** Put the saved `users.json` and `posts.json` under `data/` and their matching checkpoints under `models/weights/`, then run `python main.py`. The inference code expects 5,000 users and 20,000 posts. Checkpoints are tied to the generated ID-to-user and ID-to-post mappings. Newly generated data can have the same IDs and shapes while describing different users and posts, so do not pair it with old checkpoints.
 
-Generate and save synthetic users and posts:
+**From a fresh clone without the original data:** Generate a new dataset and train both models. These commands can overwrite generated data and checkpoints; run them in a fresh checkout or back up an existing snapshot first.
 
 ```bash
+python -c "from pathlib import Path; Path('data').mkdir(exist_ok=True)"
 python -m tests.test_storage
-```
-
-Generate the interaction training dataset:
-
-```bash
 python -m training.generate_data
-```
-
-These commands overwrite existing generated datasets.
-
-### Train the Retrieval Model
-
-```bash
 python -m training.train_retrieval
-```
-
-### Train the Ranking Model
-
-```bash
 python -m training.ranking_model
-```
-
-Training saves the learned model parameters in `models/weights/`.
-
-Retraining is unnecessary if compatible trained weights already exist. Running the training scripts overwrites the corresponding saved weights.
-
-### Evaluate Retrieval
-
-```bash
-python -m evaluation.retrieval_evaluation
-```
-
-### Test the Behavior Simulator
-
-```bash
-python -m tests.test_simulation
-```
-
-### Run the Recommendation System
-
-```bash
 python main.py
 ```
 
-The end-to-end recommendation pipeline is currently being integrated.
+Generation uses random draws, so this trains a new run rather than reproducing the exact GIF or logged metrics. These optional checks do not retrain the models:
+
+```bash
+python -m tests.test_simulation
+python -m evaluation.retrieval_evaluation
+```
+
+The retrieval evaluator re-simulates up to 2.5 million candidate pairs with the default dataset, so it is not a quick smoke test.
 
 ## Project Structure
 
@@ -161,7 +107,7 @@ instagram-style-recommender-lab/
 │   └── re_ranking.py            # Topic diversity rules
 │
 ├── evaluation/
-│   └── retrieval_evaluation.py  # Retrieval performance evaluation
+│   └── retrieval_evaluation.py  # Per-user retrieval-score MSE
 │
 ├── simulation/
 │   ├── __init__.py
