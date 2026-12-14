@@ -1,6 +1,6 @@
 # Instagram-Style Recommender Lab
 
-An end-to-end recommendation system trained on synthetic interactions. It retrieves candidates, ranks them by predicted engagement, and reorders repeated topics to balance relevance and topic diversity. The re-ranker is designed to limit repetitive feeds without discarding candidates. This is an independent simulation, not an implementation of Instagram’s proprietary algorithm.
+An end-to-end recommendation system trained on synthetic interactions. It retrieves candidates, ranks them by predicted engagement, and reorders repeated topics to produce a personalized feed. This is an independent simulation, not an implementation of Instagram’s proprietary algorithm.
 
 ![Two synthetic feeds showing how topic re-ranking changes one user's top five while leaving the other unchanged.](assets/two-feeds.gif)
 
@@ -33,25 +33,16 @@ The ranker uses a seeded 80/20 split of interaction rows. The watch-time baselin
 
 This measures prediction on held-out synthetic interaction rows. It does not measure cold-start performance or whether the final feed is better.
 
-### End-to-end evaluation: 100-user sample
+### Retrieval, interest match, and topic diversity
 
-Evaluate the same 100 randomly selected synthetic users at three points in the pipeline: the order returned by retrieval, the order after scoring by the ranker, and the order after diversity re-ranking. For each user and stage, take the first 20 posts and compute:
-
-- **Interest match rate:** Percentage of the top 20 posts whose primary topic is one of that user’s five highest-weight interests. Repeated posts on the same topic count individually toward this percentage.
-- **Topic diversity:** Number of distinct primary topics among those 20 posts.
-
-Average each metric across the 100 users separately for each stage. Using the same users and cutoff lets the comparison show whether the ranker changes interest alignment and whether re-ranking changes topic variety at the top of the feed. These are synthetic proxies: interest match is not observed engagement, and topic variety is not evidence of a long-term reduction in filter bubbles.
-
-The repository does not currently report the aggregate results for this 100-user comparison. The two-user demo above is illustrative, not a substitute for those results.
-
-### Other checks
-
-- The retrieval evaluator re-simulates interactions for the retrieved candidates and reports each user’s mean squared error between the FAISS dot-product scores and simulated weighted engagement values. It is separate from the top-20 comparison.
+- The retrieval evaluator re-simulates interactions for the retrieved candidates and reports each user’s mean squared error between the FAISS dot-product scores and the simulated weighted engagement values. This measures score error on retrieved pairs, not hit rate, recall, or lift versus a random feed.
+- **Interest match rate:** Measure the share of top-`K` posts whose primary topic is in that synthetic user’s five highest-weight interests. Compare the same users, cutoff, and checkpoint across stages. No aggregate interest-match rate is published in this repository.
+- **Topic diversity:** Count distinct primary topics and consecutive same-topic runs at the same cutoff before and after re-ranking. The GIF above documents one ordering change; there is no published aggregate diversity comparison.
 - The simulator smoke test samples 1,000 user–post pairs and checks relevance bounds, watch-time bounds, and the nine-signal output.
 
-### Engineering decisions, lessons, and limitations
+### Engineering decisions and limitations
 
-Retrieval narrows the search to 500 candidates before the ranker predicts multiple engagement signals. Separating scoring from re-ranking makes the diversity rule easy to inspect without retraining. The rule can change ordering, but it cannot bring back a topic missing from retrieval, and preventing long runs is not the same as maximizing overall topic coverage. Measuring interest match and distinct topics separately makes that trade-off visible instead of treating either metric as a complete measure of feed quality.
+Retrieval narrows the search to 500 candidates before the ranker predicts multiple engagement signals. Separating scoring from re-ranking makes the diversity rule easy to inspect without retraining. The rule can change ordering, but it cannot bring back a topic missing from retrieval, and preventing long runs is not the same as maximizing overall topic coverage.
 
 The ranker is a single linear head over concatenated ID embeddings: its user contribution is constant across a given user’s candidates before duration normalization and the nonlinear scoring transforms. It does not explicitly learn user–post interactions in that head. All results are synthetic and should not be interpreted as real-user engagement.
 
